@@ -17,6 +17,7 @@ Website, Panel, dan Launcher berkomunikasi melalui API ZokuService. Client tidak
 
 - [Product brief](PRODUCT-BRIEF.md) — tujuan, pengguna, ruang lingkup, dan ukuran keberhasilan.
 - [System overview](SYSTEM-OVERVIEW.md) — batas komponen, aliran data, dan prinsip arsitektur.
+- [Flowcharts](FLOWCHART.md) — gambaran hubungan sistem dan alur pemain/staf.
 - [Requirements](REQUIREMENTS.md) — kebutuhan dan batas kemampuan yang sudah disepakati.
 - [Workflows](WORKFLOWS.md) — alur pemain, staf, rilis modpack, dan Support.
 - [Roadmap](ROADMAP.md) — usulan tahapan MVP dan dependensi.
