@@ -1,0 +1,33 @@
+Costum Website and Panel for Management "Kazoku Website & ZokuPanel"
+--> Website for Landing Page for ZokuLauncher and KazokuCommunity
+--> Zoku Panel for Management ZokuService in GUI mode/Website mode
+Fitur:
+1. Landing Page untuk Informasi Kazoku dan Mendownload ZokuLauncher
+2. Panel Kazoku Community untuk alternatif ZokuService yang masih CLI
+
+
+
+Custom Launcher "ZokuLauncher"
+--> User Launcher for Better mod management (Mod Manage from ZokuService and ZokuPanel)
+Fitur:
+1. Login Akun Resmi Minecraft dan Akun Offline
+2. Terintegrasi Dengan Server Minecraft Resmi Kazoku
+3. Terintegrasi dengan ZokuService
+4. Kemudahan Bermain dengan menyediakan Modpack ready to use
+5. Tidak Bisa Mengganti Modpack/Mod yang ada karena sudah ditentukan ZokuService
+6. Fitur Support yang dimana akan memberikan Benefit Bisa Customisasi Modpack/Menambahkan mod kedalam modpack
+7. Tampilan Modern dan Ringan
+8. Aplikasi tidak memberatkan performa device (Write well in good Programming Language)
+9. 
+
+
+Custom Service for Administration "ZokuService"
+--> Windwos & Linux CLI (API, Backend Database, & System Control)
+Fitur:
+1. Manajemen Modpack (Isi Modpack yang akan di download CLient)
+2. Manajemen Whitelist dan Member
+3. Manajemen System API Discord
+4. Manajemen Versi Modpack Dan Launcher
+5. Mempunyai CLI yang memberikan banyak command yang berguna
+6. Tidak menggunakan bahasa pemrograman yang tidak native seperti nodejs, melainkan menggunakan bahasa yang cepat seperti c++, rust, go, dan java
+
