@@ -75,7 +75,11 @@ Pada host aplikasi, sediakan port web 80/443 untuk Caddy, simpan data sertifikat
 
 Untuk job yang membangun frontend, pasang Bun dengan `oven-sh/setup-bun` dan arahkan `bun-version-file` ke `Project/.bun-version` relatif terhadap root Git. Jalankan `bun install --frozen-lockfile` sekali per job dari `Project/`. Jika versi dependensi dan `bun.lock` berbeda, perbarui lockfile di lingkungan pengembangan dan sertakan dalam perubahan yang sama. [Setup Bun](https://github.com/oven-sh/setup-bun) · [Bun install](https://bun.com/docs/pm/cli/install)
 
-Jalankan `bun run build` dari folder website dan panel untuk menghasilkan aset statis. Pada runner desktop, jalankan `bun run tauri build` dari `zoku-launcher/` agar Tauri membangun UI sebelum mengemas aplikasi. Catat durasi instalasi dan build per job dengan cache kosong dan cache terisi untuk mengukur dampak penggunaan Bun.
+Jalankan `bun run build` dari folder website dan panel untuk menghasilkan aset statis. Catat durasi instalasi dan build per job dengan cache kosong dan cache terisi untuk mengukur dampak penggunaan Bun.
+
+Untuk Rust, pasang versi Blaze yang dicatat di F0.4 sesuai target mesin. Jalankan `blaze check` dan `blaze build` dari `zoku-launcher/src-tauri/` pada target yang kompatibel. Jalankan juga `cargo test --locked` dengan Rust stable untuk memeriksa kompatibilitas kode.
+
+Untuk pengemasan desktop dari `zoku-launcher/`, pilih `bun run tauri build --runner blaze` pada OS yang lolos [validasi distribusi Blaze](10-PENGUJIAN.md#validasi-blaze-per-platform). Gunakan `bun run tauri build` selama hasil integrasi pada OS tersebut masih terbuka. Catat runner dan versi kompiler bersama digest artefak. Setiap perubahan runner menghasilkan kandidat baru yang harus diuji ulang sebelum promosi.
 
 | Pemicu | Pekerjaan | Keluaran |
 |---|---|---|

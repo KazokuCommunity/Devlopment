@@ -11,7 +11,7 @@
 | F0.1 • Inventaris | Cocokkan [keputusan](../docs/DECISIONS.md) dengan [MAIN](MAIN.md), pilih pengelola rilis dan operator cadangan, catat domain, anggaran dan platform pemain | Daftar tanggung jawab serta status D-006 dan Support |
 | F0.2 • Kandidat game | Mulai percobaan dengan Minecraft Java 1.21.1, NeoForge untuk 1.21.1 dan Java 21 x64. Inventaris mod inti, sisi klien/server, dependensi dan hak distribusi | Matriks versi yang benar-benar bisa menjalankan dunia uji. Nomor build NeoForge mengikuti mod yang tersedia. [Prasyarat NeoForge 1.21.1](https://docs.neoforged.net/docs/1.21.1/gettingstarted/) |
 | F0.3 • Identitas resmi | Daftarkan aplikasi desktop Microsoft milik Kazoku. Periksa proses akses API game dan buktikan satu akun berhak bisa memperoleh profil Java. Sembari menunggu, gunakan respons simulasi lokal | Bukti akses aplikasi sendiri atau status pengajuan. [Bantuan Minecraft Java](https://help.minecraft.net/hc/en-us/articles/16254801392141-New-Java-Edition-Game-Service-API-Review-or-Application-Process) |
-| F0.4 • Desktop | Kemas satu layar Tauri pada Windows x64 dan Linux x64. Ukur memori, kompatibilitas WebView, direktori data dan akses penyimpanan rahasia | Daftar OS kandidat yang lolos. Catat versi OS, perangkat dan biaya awal proses |
+| F0.4 • Desktop | Kemas satu layar Tauri pada Windows x64 dan Linux x64. Periksa WebView, direktori data dan akses penyimpanan rahasia. Bandingkan build dan debugging Blaze dengan Cargo | Catat versi OS, perangkat, waktu build pertama dan ulang, memori puncak, breakpoint dan hasil pengemasan. [Matriks Blaze](10-PENGUJIAN.md#validasi-blaze-per-platform) |
 | F0.5 • Kelayakan server | Pada dunia percobaan, lakukan satu penambahan dan pencabutan whitelist berdasarkan UUID. Periksa perubahan sesudah restart | Bukti adapter dapat membaca kembali keadaan aktual dan menangani identitas yang sama |
 | F0.6 • Kontrak | Buat skema awal unduhan publik, sesi dan kesalahan, sertakan contoh rilis kosong dan tersedia | Frontend, CLI dan backend menyetujui contoh respons yang sama. [Kontrak](06-KONTRAK-API.md) |
 
@@ -38,6 +38,12 @@
   "workspaces": ["kazoku-website", "zoku-panel", "zoku-launcher", "packages/*"]
 }
 ```
+
+### Menyiapkan Blaze
+
+1. Pilih rilis stabil Blaze dari Indexable. Pastikan target mesin tercantum di `SHA256SUMS` rilis itu. Untuk Linux x86-64, siapkan glibc 2.34 atau lebih baru dan kompiler C. Untuk Windows x64, siapkan MSVC dan catat status dukungan eksperimental. [Instalasi resmi](https://ix.dev/blaze/install) · [Daftar rilis](https://github.com/indexable-inc/blaze/releases)
+2. Pasang versi yang dipilih dan periksa `blaze --version`. Catat versi tersebut di konfigurasi build proyek untuk digunakan kembali di CI. Blaze membawa versi Rust sendiri. `rust-toolchain.toml` mengunci Rust untuk jalur Cargo.
+3. Setelah proyek Tauri memiliki `zoku-launcher/src-tauri/Cargo.toml`, jalankan `blaze check` dan `blaze build` dari direktori tersebut. Lanjutkan ke [alur debugging launcher](04-ZOKULAUNCHER.md#build-dan-debugging-rust-dengan-blaze).
 
 ## Urutan implementasi
 

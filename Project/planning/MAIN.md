@@ -11,10 +11,12 @@ Tujuan rilis pertama adalah membawa pemain dari [landing page Kazoku](../draf/ka
 | Bagian | Pilihan utama | Hasil yang diterima pengguna |
 |---|---|---|
 | [Kazoku Website dan ZokuPanel](03-WEBSITE-PANEL.md) | HTML, CSS, TypeScript untuk website. Svelte 5 dan TypeScript untuk panel | Informasi dan unduhan bagi pemain. Panel administrasi khusus staf |
-| [ZokuLauncher](04-ZOKULAUNCHER.md) | Rust, Tauri 2, Svelte 5 dan TypeScript | Login ZokuAccount, instalasi, perbaikan, profil, dan peluncuran game |
+| [ZokuLauncher](04-ZOKULAUNCHER.md) | Rust, Blaze, Tauri 2, Svelte 5 dan TypeScript | Login ZokuAccount, instalasi, perbaikan, profil, dan peluncuran game |
 | [ZokuService](05-ZOKUSERVICE.md) | Go, PostgreSQL, REST dan CLI Windows/Linux | Satu tempat untuk mengatur anggota, izin, whitelist, rilis, dan integrasi |
 
 **Bun** mengelola dependensi dan menjalankan skrip pengembangan serta build untuk website, panel, dan UI launcher. Ketiganya berbagi satu `bun.lock` di root proyek. [Panduan setup Bun](02-TAHAP-KERJA.md#menyiapkan-bun)
+
+**Blaze** menjadi pilihan utama untuk memeriksa dan membangun ulang kode Rust ZokuLauncher selama debugging. Pada F0.4, ukur waktu setelah perubahan kode dan periksa dukungan debugger serta pengemasan Tauri per OS. [Alur Rust dengan Blaze](04-ZOKULAUNCHER.md#build-dan-debugging-rust-dengan-blaze)
 
 Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI jarak jauh dan integrasi server menggunakan izin masing-masing. ZokuService memiliki basis data aplikasi. Berkas besar dikirim dari penyimpanan melalui alamat yang diberikan layanan.
 

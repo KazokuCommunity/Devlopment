@@ -20,7 +20,31 @@ Perintah IPC yang direncanakan meliputi `sign_in`, `get_profile_status`, `prepar
 
 Daftarkan `zoku-launcher/` sebagai [workspace Bun](02-TAHAP-KERJA.md#menyiapkan-bun). Di folder tersebut, pasang CLI Tauri 2 dengan `bun add -d @tauri-apps/cli@2` dan tambahkan skrip `"tauri": "tauri"` di `package.json`. Atur `build.beforeDevCommand` ke `bun run dev`, `build.beforeBuildCommand` ke `bun run build` dan `build.frontendDist` ke `../dist` di `src-tauri/tauri.conf.json`. Pastikan `build.devUrl` sama dengan alamat server Vite launcher.
 
-Gunakan `bun run tauri dev` saat pengembangan dan `bun run tauri build` untuk membuat paket desktop. Bun menjalankan skrip UI dan CLI Tauri. Cargo mengompilasi bagian Rust. [Tauri dan Vite](https://v2.tauri.app/start/frontend/vite/)
+Bun menjalankan Vite dan CLI Tauri. Tauri menyiapkan aset, konfigurasi aplikasi dan pengemasan. Gunakan Blaze untuk membangun bagian Rust mengikuti alur berikut. [Tauri dan Vite](https://v2.tauri.app/start/frontend/vite/)
+
+## Build dan debugging Rust dengan Blaze
+
+Setelah [menyiapkan Blaze](02-TAHAP-KERJA.md#menyiapkan-blaze), gunakan perintah berikut dari `zoku-launcher/src-tauri/` untuk mengerjakan Rust. Ulangi perintah yang relevan setelah menyunting kode agar Blaze bisa menggunakan kembali hasil sebelumnya. [Perintah Blaze](https://github.com/indexable-inc/blaze)
+
+| Kebutuhan | Perintah | Kapan digunakan |
+|---|---|---|
+| Periksa kode | `blaze check` | Saat mengedit fungsi atau mengubah tipe |
+| Uji perubahan | `blaze test` | Saat memperbaiki logika Rust yang memiliki tes |
+| Bangun biner lokal | `blaze build` | Saat memeriksa hasil kompilasi inkremental. Secara bawaan biner memakai JIT |
+| Kompilasi fungsi di awal | `blaze build --emit=precompiled` | Saat membandingkan waktu mulai atau memeriksa biner di debugger |
+
+### Menjalankan aplikasi lengkap
+
+Tauri menyediakan opsi `--runner`. Perlakukan kompatibilitas Blaze dengan argumen, fitur Rust dan lokasi keluaran yang diharapkan Tauri sebagai percobaan F0.4 per OS. Jalankan dari `zoku-launcher/`. [Referensi CLI Tauri](https://v2.tauri.app/reference/cli/)
+
+| Tujuan | Perintah yang diuji dengan Blaze | Jalur Cargo jika integrasi belum cocok |
+|---|---|---|
+| Menjalankan UI dan proses Rust | `bun run tauri dev --runner blaze` | `bun run tauri dev` |
+| Membuat paket kandidat | `bun run tauri build --runner blaze` | `bun run tauri build` |
+
+Untuk menelusuri bug, pasang breakpoint pada handler Rust yang dipanggil UI, misalnya `prepare_profile`. Hubungkan CodeLLDB di Linux atau Visual Studio Windows Debugger di Windows ke proses inti ZokuLauncher. Picu tindakan dari UI, periksa variabel lokal dan lakukan satu langkah eksekusi. Jika proses di-restart setelah perubahan, hubungkan kembali debugger. Bila simbol atau breakpoint gagal, gunakan build debug Cargo untuk sesi tersebut. [Panduan debugger Tauri](https://v2.tauri.app/develop/debug/vscode/)
+
+Jika integrasi penuh terkendala dependensi native, gunakan Blaze pada modul logika Rust yang dapat dibangun secara mandiri, seperti pemeriksaan manifest. Catat hasil per platform di [rencana pengujian](10-PENGUJIAN.md#validasi-blaze-per-platform) sebelum memilih runner untuk [distribusi desktop](11-DEPLOYMENT.md).
 
 ## Urutan implementasi
 

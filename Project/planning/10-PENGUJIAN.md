@@ -8,12 +8,25 @@
 
 | Lapisan | Alat pilihan | Kapan dilakukan |
 |---|---|---|
-| Unit dan aturan domain | `go test`, `cargo test`, Vitest, JUnit melalui Gradle Wrapper | Setiap perubahan pemilik modul. Gunakan jam simulasi untuk masa berlaku dan retry |
+| Unit dan aturan domain | `go test`, `blaze test` untuk iterasi Rust, `cargo test --locked` sebagai pemeriksaan pembanding di CI, Vitest, JUnit melalui Gradle Wrapper | Setiap perubahan pemilik modul. Gunakan jam simulasi untuk masa berlaku dan retry |
 | Kontrak | Linter OpenAPI, validasi JSON Schema, contoh respons bersama | Saat kontrak atau klien berubah, bandingkan dengan versi produksi sebelumnya |
 | Integrasi | Go dengan PostgreSQL terisolasi, Keycloak uji, layanan berkas dan endpoint simulasi | Sebelum merge untuk transaksi, sesi, izin, migrasi, antrean dan kegagalan dependensi |
 | Web | Playwright, pemeriksaan aksesibilitas otomatis dan navigasi keyboard manual | Desktop dan ukuran ponsel, termasuk koneksi lambat, sesi habis dan kegagalan API |
 | Desktop dan game | Biner yang dikemas di mesin bersih, dunia staging, akun penguji berhak | Setiap kandidat OS, loader, modpack atau installer. Jalankan alur nyata meski UI sudah diliput tes otomatis |
 | Operasional | Uji beban API terkontrol, simulasi kegagalan, pemulihan di lingkungan terpisah | Sebelum publikasi pertama dan setelah perubahan infrastruktur atau format dunia |
+
+## Validasi Blaze per platform
+
+Pada F0.4, ukur Linux x86-64 dan Windows x64 secara terpisah. Gunakan commit, mesin, fitur dan dependensi yang sama. Simpan versi Blaze serta Rust stable karena kedua kompiler dapat berbeda. [Alur build dan debugging](04-ZOKULAUNCHER.md#build-dan-debugging-rust-dengan-blaze)
+
+1. Catat waktu build pertama setelah dependensi tersedia. Lalu ubah satu fungsi yang sama di setiap jalur, ulangi lima kali dengan perubahan setara dan catat median waktu sampai aplikasi kembali siap serta memori puncak. Pisahkan durasi kompilasi dari waktu mulai aplikasi agar biaya JIT ikut terlihat.
+2. Bandingkan hasil tes Rust yang sama, termasuk pengujian penuh di Cargo. Pastikan proses Tauri memuat UI, memanggil handler Rust, berhenti di breakpoint dan menampilkan variabel lokal yang benar.
+3. Uji paket kandidat di mesin bersih tanpa Blaze terpasang. Periksa instalasi, pembaruan bertanda tangan dan skenario T07, T15 serta T17 saat aplikasinya tersedia. Catat hasil pengembangan dan kelayakan distribusi secara terpisah.
+
+| Target | Versi Blaze | Build ulang Blaze / Cargo | Breakpoint dan variabel | Paket siap distribusi |
+|---|---|---|---|---|
+| Linux x86-64 | Belum dipilih | Belum diukur | Belum diuji | Belum diuji |
+| Windows x64 MSVC | Belum dipilih | Belum diukur | Belum diuji | Belum diuji |
 
 ## Matriks penerimaan
 
