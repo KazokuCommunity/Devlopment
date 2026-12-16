@@ -8,7 +8,7 @@
 
 | Tugas | Cara mengerjakan | Keluaran |
 |---|---|---|
-| F0.1 • Inventaris | Cocokkan [keputusan](../DECISIONS.md) dengan [MAIN](MAIN.md), pilih pengelola rilis dan operator cadangan, catat domain, anggaran dan platform pemain | Daftar tanggung jawab serta status D-006 dan Support |
+| F0.1 • Inventaris | Cocokkan [keputusan](../docs/DECISIONS.md) dengan [MAIN](MAIN.md), pilih pengelola rilis dan operator cadangan, catat domain, anggaran dan platform pemain | Daftar tanggung jawab serta status D-006 dan Support |
 | F0.2 • Kandidat game | Mulai percobaan dengan Minecraft Java 1.21.1, NeoForge untuk 1.21.1 dan Java 21 x64. Inventaris mod inti, sisi klien/server, dependensi dan hak distribusi | Matriks versi yang benar-benar bisa menjalankan dunia uji. Nomor build NeoForge mengikuti mod yang tersedia. [Prasyarat NeoForge 1.21.1](https://docs.neoforged.net/docs/1.21.1/gettingstarted/) |
 | F0.3 • Identitas resmi | Daftarkan aplikasi desktop Microsoft milik Kazoku. Periksa proses akses API game dan buktikan satu akun berhak bisa memperoleh profil Java. Sembari menunggu, gunakan respons simulasi lokal | Bukti akses aplikasi sendiri atau status pengajuan. [Bantuan Minecraft Java](https://help.minecraft.net/hc/en-us/articles/16254801392141-New-Java-Edition-Game-Service-API-Review-or-Application-Process) |
 | F0.4 • Desktop | Kemas satu layar Tauri pada Windows x64 dan Linux x64. Ukur memori, kompatibilitas WebView, direktori data dan akses penyimpanan rahasia | Daftar OS kandidat yang lolos. Catat versi OS, perangkat dan biaya awal proses |
@@ -17,12 +17,27 @@
 
 ### Menyiapkan lingkungan pengembangan
 
-1. Siapkan Git, Go yang masih didukung, Rust stable melalui rustup, Node LTS dan pnpm untuk bundling web, JDK sesuai matriks, Docker Compose dan dependensi native Tauri. Pada Windows gunakan MSVC Build Tools dan WebView2. Di Linux sediakan WebKitGTK serta paket build sesuai distro. [Daftar dependensi](https://v2.tauri.app/start/prerequisites/)
+1. Siapkan Git, Go yang masih didukung, Rust stable melalui rustup, Bun untuk frontend, JDK sesuai matriks, Docker Compose dan dependensi native Tauri. Pada Windows gunakan MSVC Build Tools dan WebView2. Di Linux sediakan WebKitGTK serta paket build sesuai distro. [Daftar dependensi](https://v2.tauri.app/start/prerequisites/)
 2. Buat struktur bertahap sesuai [arsitektur](01-ARSITEKTUR.md). Simpan contoh nama variabel tanpa nilai rahasia di `ops/.env.example`. Pisahkan konfigurasi lokal, staging dan produksi.
 3. Di `ops/compose.dev.yaml` definisikan PostgreSQL dengan dua database dan pengguna terpisah, Keycloak realm pengembangan, Mailpit untuk email, dan penyimpanan S3 lokal untuk berkas uji. Gunakan akun dan dunia uji. Arahkan webhook Discord ke penerima simulasi.
 4. Jalankan migrasi Kazoku, siapkan realm dan klien OIDC, buat satu pemain biasa dan satu pengelola lokal, jalankan API dan pekerja. Sediakan data awal lewat perintah pengembangan yang menolak lingkungan produksi.
 5. Sajikan website di port `5173`, panel di `5174`, API lokal di `8080`, dan identitas di `8180`. Gunakan proxy pengembangan untuk `/auth` dan `/api` agar cookie sesuai asal aplikasi. Untuk uji sesi penuh gunakan HTTPS lokal dengan nama host berbeda.
 6. Buka lingkungan staging sedini F3. Pisahkan domain login, bucket, sertifikat adapter, konfigurasi email dan world save. Gunakan versi dependensi sama dengan target produksi.
+
+### Menyiapkan Bun
+
+1. Pasang Bun stabil, periksa dengan `bun --version`, lalu simpan nomor versi lengkap di `.bun-version` pada root proyek agar laptop pengembang dan runner CI menggunakan versi yang sama. [Instalasi Bun](https://bun.com/docs/installation)
+2. Ketika membuat aplikasi pertama, buat `package.json` privat di root. Tambahkan setiap aplikasi ke `workspaces` saat direktorinya siap. Masing-masing memiliki `package.json` dengan `name` unik dan skrip lokal. Susunan ketika seluruh UI tersedia mengikuti contoh di bawah.
+3. Jalankan `bun install` sekali dari root untuk seluruh workspace. Simpan `bun.lock` bersama manifest dalam Git. Tambahkan dependensi dari direktori aplikasi pemakainya dengan `bun add` atau `bun add -d` untuk alat pengembangan.
+4. Definisikan skrip `dev` dan `build` di setiap aplikasi dengan `bunx --bun vite` dan `bunx --bun vite build`. Daftarkan Vite sebagai dependensi pengembangan lokal. Untuk menjalankan satu aplikasi dari root, gunakan misalnya `bun run --filter kazoku-website dev`. [Vite dengan Bun](https://bun.com/docs/guides/ecosystem/vite) · [Workspaces](https://bun.com/docs/pm/workspaces)
+
+```json
+{
+  "name": "kazoku",
+  "private": true,
+  "workspaces": ["kazoku-website", "zoku-panel", "zoku-launcher", "packages/*"]
+}
+```
 
 ## Urutan implementasi
 
@@ -57,7 +72,8 @@ Setelah kerangka aplikasinya dibuat, sediakan perintah pengembangan berikut seba
 | `zoku-service/` | `go run ./cmd/migrator up` | Menyiapkan tabel aplikasi |
 | `zoku-service/` | `go run ./cmd/zokuservice serve` | Menyajikan API |
 | `zoku-service/` | `go run ./cmd/zokuservice worker` | Menjalankan pemeriksaan rilis dan pekerjaan tertunda |
-| `kazoku-website/` | `pnpm dev` | Membuka website dengan proxy ke API lokal |
+| Root proyek | `bun install` | Memasang dependensi frontend sesuai workspace yang sudah dibuat |
+| `kazoku-website/` | `bun run dev` | Membuka website dengan proxy ke API lokal |
 | `zoku-service/` | `go run ./cmd/zoku auth login` | Memulai sesi staf uji |
 
 ## Cara mengelola satu perubahan

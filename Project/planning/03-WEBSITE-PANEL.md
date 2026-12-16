@@ -6,7 +6,7 @@
 
 ## A. Website publik
 
-Mulai dari [HTML saat ini](../kazoku-website/index.html), [gaya halaman](../kazoku-website/styles.css), [token visual](../kazoku-website/tokens.css) dan aset lokal. Gunakan warna krem, ikon torii, citra desa, serta tombol merah yang sama. Pertahankan navigasi Komunitas, Panduan dan Log in di kanan atas.
+Mulai dari [HTML saat ini](../draf/kazoku-website/index.html), [gaya halaman](../draf/kazoku-website/styles.css), [token visual](../draf/kazoku-website/tokens.css) dan aset lokal. Gunakan warna krem, ikon torii, citra desa, serta tombol merah yang sama. Pertahankan navigasi Komunitas, Panduan dan Log in di kanan atas.
 
 | Lokasi | Pekerjaan | Keadaan yang harus terlihat |
 |---|---|---|
@@ -18,14 +18,14 @@ Mulai dari [HTML saat ini](../kazoku-website/index.html), [gaya halaman](../kazo
 
 ### Urutan pembuatan
 
-1. Tambahkan Vite dan TypeScript di `kazoku-website/`. Tetapkan lokasi relatif untuk aset dan jalankan build statis. Pertahankan konten utama dan tautan internal dalam HTML.
+1. Siapkan [workspace Bun](02-TAHAP-KERJA.md#menyiapkan-bun) bernama `kazoku-website`. Dari folder aplikasi, jalankan `bun add -d vite typescript`, lalu `bun run dev`. Pertahankan konten utama dan tautan internal dalam HTML. Gunakan `bun run build` untuk menghasilkan situs statis di `dist/`.
 2. Implementasikan klien HTTP kecil dari tipe kontrak. Batasi waktu tunggu dan bedakan daftar kosong dari respons gagal. Sajikan URL dengan properti teks aman. Beri tautan download yang memanggil endpoint unduh ketika diklik agar URL sementara selalu baru.
 3. Tangani sumber sesi lewat `GET /me`. Gunakan tautan ke alur login yang dilayani Go dan logout via POST dengan token CSRF. Kembalikan pengguna hanya ke rute situs yang diizinkan. Jika JavaScript gagal, sediakan tautan HTML ke halaman unduhan sederhana yang dilayani Go.
 4. Sajikan berkas statis hasil build dengan Caddy. Gunakan cache panjang untuk aset bernama hash, validasi ulang HTML dan daftar rilis. Respons sesi pribadi memakai `Cache-Control: no-store`. [Publikasi](11-DEPLOYMENT.md)
 
 ## B. ZokuPanel
 
-Bangun aplikasi Svelte terpisah di `zoku-panel/`. Mulai dari daftar member satu layar, pencarian dan detail. Sajikan melalui host staf. Caddy meminta pemeriksaan sesi ke Go sebelum menyajikan aplikasi. API mengulangi pemeriksaan izin untuk setiap operasi, termasuk saat staf langsung memanggil URL.
+Bangun aplikasi Svelte terpisah di workspace `zoku-panel/`. Siapkan plugin Svelte untuk Vite dan port pengembangan `5174`. Jalankan `bun run dev` dan `bun run build` dari folder panel. Mulai dari daftar member satu layar, pencarian dan detail. Sajikan melalui host staf. Caddy meminta pemeriksaan sesi ke Go sebelum menyajikan aplikasi. API mengulangi pemeriksaan izin untuk setiap operasi, termasuk saat staf langsung memanggil URL.
 
 | Layar | Tindakan staf | Hasil yang ditampilkan |
 |---|---|---|

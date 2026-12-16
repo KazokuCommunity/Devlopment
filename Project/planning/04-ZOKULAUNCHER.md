@@ -2,7 +2,7 @@
 
 [Kembali ke MAIN](MAIN.md)
 
-**Target awal** adalah aplikasi Windows x86-64 dan Linux x86-64 yang dapat memasang, memperbaiki dan menjalankan profil Kazoku. Gunakan [mockup launcher](../zoku-launcher-mockup.png) untuk merancang Beranda, Profil dan Pengaturan. Pastikan semua platform yang ditawarkan benar-benar lulus [matriks penerimaan](10-PENGUJIAN.md).
+**Target awal** adalah aplikasi Windows x86-64 dan Linux x86-64 yang dapat memasang, memperbaiki dan menjalankan profil Kazoku. Gunakan [mockup launcher](../docs/assets/zoku-launcher-mockup.png) untuk merancang Beranda, Profil dan Pengaturan. Pastikan semua platform yang ditawarkan benar-benar lulus [matriks penerimaan](10-PENGUJIAN.md).
 
 ## Batas antarmuka dan proses native
 
@@ -15,6 +15,12 @@
 | Distribusi | Installer NSIS Windows dan AppImage Linux. Sertakan artefak updater yang sesuai dan tanda tangan dari pipeline rilis. [Updater Tauri](https://v2.tauri.app/plugin/updater/) |
 
 Perintah IPC yang direncanakan meliputi `sign_in`, `get_profile_status`, `prepare_profile`, `cancel_download`, `repair_profile`, `launch_game` dan `sign_out`. UI mengirim ID profil atau rilis. Rust memetakan ID ke lokasi aman dan tujuan server yang dikenal. Kirim peristiwa kemajuan per pekerjaan dan batasi laju pembaruan tampilan.
+
+## Build desktop dengan Bun dan Tauri
+
+Daftarkan `zoku-launcher/` sebagai [workspace Bun](02-TAHAP-KERJA.md#menyiapkan-bun). Di folder tersebut, pasang CLI Tauri 2 dengan `bun add -d @tauri-apps/cli@2` dan tambahkan skrip `"tauri": "tauri"` di `package.json`. Atur `build.beforeDevCommand` ke `bun run dev`, `build.beforeBuildCommand` ke `bun run build` dan `build.frontendDist` ke `../dist` di `src-tauri/tauri.conf.json`. Pastikan `build.devUrl` sama dengan alamat server Vite launcher.
+
+Gunakan `bun run tauri dev` saat pengembangan dan `bun run tauri build` untuk membuat paket desktop. Bun menjalankan skrip UI dan CLI Tauri. Cargo mengompilasi bagian Rust. [Tauri dan Vite](https://v2.tauri.app/start/frontend/vite/)
 
 ## Urutan implementasi
 

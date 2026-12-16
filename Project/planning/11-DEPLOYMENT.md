@@ -73,6 +73,10 @@ Pada host aplikasi, sediakan port web 80/443 untuk Caddy, simpan data sertifikat
 
 ## CI/CD yang perlu dibuat
 
+Untuk job yang membangun frontend, pasang Bun dengan `oven-sh/setup-bun` dan arahkan `bun-version-file` ke `Project/.bun-version` relatif terhadap root Git. Jalankan `bun install --frozen-lockfile` sekali per job dari `Project/`. Jika versi dependensi dan `bun.lock` berbeda, perbarui lockfile di lingkungan pengembangan dan sertakan dalam perubahan yang sama. [Setup Bun](https://github.com/oven-sh/setup-bun) · [Bun install](https://bun.com/docs/pm/cli/install)
+
+Jalankan `bun run build` dari folder website dan panel untuk menghasilkan aset statis. Pada runner desktop, jalankan `bun run tauri build` dari `zoku-launcher/` agar Tauri membangun UI sebelum mengemas aplikasi. Catat durasi instalasi dan build per job dengan cache kosong dan cache terisi untuk mengukur dampak penggunaan Bun.
+
 | Pemicu | Pekerjaan | Keluaran |
 |---|---|---|
 | Pull request | Validasi kontrak dan migrasi, cek tipe UI, format, unit, integrasi dan kompatibilitas klien lama | Laporan pengujian dan pratinjau tanpa kredensial produksi |

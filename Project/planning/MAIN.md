@@ -2,7 +2,7 @@
 
 **Edisi 1 · 16 Desember 2026 · Rencana implementasi**
 
-Tujuan rilis pertama adalah membawa pemain dari [landing page Kazoku](../kazoku-website/index.html) sampai berhasil masuk ke satu server Java Edition dengan satu modpack NeoForge. Staf harus bisa memperbarui rilis, mengelola anggota, dan memulihkan layanan lewat ZokuPanel atau CLI ZokuService.
+Tujuan rilis pertama adalah membawa pemain dari [landing page Kazoku](../draf/kazoku-website/index.html) sampai berhasil masuk ke satu server Java Edition dengan satu modpack NeoForge. Staf harus bisa memperbarui rilis, mengelola anggota, dan memulihkan layanan lewat ZokuPanel atau CLI ZokuService.
 
 **Mulai di sini.** Kerjakan F0 pada [tahap kerja](02-TAHAP-KERJA.md). Demonstrasi pertama adalah staf menerbitkan metadata rilis percobaan melalui CLI, lalu website menampilkan status itu dari API. Setelah alur ini terbukti, sambungkan akun, launcher, dan server. Untuk menilai kapan siap dipublikasikan, gunakan [daftar rilis](11-DEPLOYMENT.md).
 
@@ -13,6 +13,8 @@ Tujuan rilis pertama adalah membawa pemain dari [landing page Kazoku](../kazoku-
 | [Kazoku Website dan ZokuPanel](03-WEBSITE-PANEL.md) | HTML, CSS, TypeScript untuk website. Svelte 5 dan TypeScript untuk panel | Informasi dan unduhan bagi pemain. Panel administrasi khusus staf |
 | [ZokuLauncher](04-ZOKULAUNCHER.md) | Rust, Tauri 2, Svelte 5 dan TypeScript | Login ZokuAccount, instalasi, perbaikan, profil, dan peluncuran game |
 | [ZokuService](05-ZOKUSERVICE.md) | Go, PostgreSQL, REST dan CLI Windows/Linux | Satu tempat untuk mengatur anggota, izin, whitelist, rilis, dan integrasi |
+
+**Bun** mengelola dependensi dan menjalankan skrip pengembangan serta build untuk website, panel, dan UI launcher. Ketiganya berbagi satu `bun.lock` di root proyek. [Panduan setup Bun](02-TAHAP-KERJA.md#menyiapkan-bun)
 
 Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI jarak jauh dan integrasi server menggunakan izin masing-masing. ZokuService memiliki basis data aplikasi. Berkas besar dikirim dari penyimpanan melalui alamat yang diberikan layanan.
 
@@ -35,10 +37,10 @@ Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI ja
 
 ## Titik awal dan batas keputusan
 
-- **Sudah ada** — halaman HTML/CSS dan aset lokal, popover Log in/Sign up berisi informasi, status menunggu installer, [mockup website](../kazoku-website-mockup.png) dan [mockup desktop](../zoku-launcher-mockup.png). Semua endpoint, perintah baru, diagram produksi dan tahapan di folder ini masih berupa rancangan.
-- **Sudah disepakati** — Java Edition, NeoForge mengikuti modpack, ZokuAccount wajib untuk launcher, panel khusus staf, mod inti terkunci, profil kustom Support bisa menambah mod apa pun. Saat server menolak profil kustom, arahkan pemain ke profil resmi. [Keputusan D-001 sampai D-011](../DECISIONS.md)
+- **Sudah ada** — halaman HTML/CSS dan aset lokal, popover Log in/Sign up berisi informasi, status menunggu installer, [mockup website](../docs/assets/kazoku-website-mockup.png) dan [mockup desktop](../docs/assets/zoku-launcher-mockup.png). Semua endpoint, perintah baru, diagram produksi dan tahapan di folder ini masih berupa rancangan.
+- **Sudah disepakati** — Java Edition, NeoForge mengikuti modpack, ZokuAccount wajib untuk launcher, panel khusus staf, mod inti terkunci, profil kustom Support bisa menambah mod apa pun. Saat server menolak profil kustom, arahkan pemain ke profil resmi. [Keputusan D-001 sampai D-011](../docs/DECISIONS.md)
 - **Pilihan teknis rencana ini** — satu repositori, satu backend Go modular, satu basis data bisnis, layanan identitas Keycloak, desktop Windows dan Linux x86-64 sebagai target awal. Gunakan hasil uji perangkat dan daftar mod untuk mengunci versi. [Dasar pemilihan](01-ARSITEKTUR.md)
-- **Ditunda** — alur pembayaran, perpanjangan dan penyedia transaksi. Paket Lifetime USD 20 dan bulanan USD 2 tetap tercatat sebagai rancangan produk. [Brief awal](../PRODUCT-BRIEF.md)
+- **Ditunda** — alur pembayaran, perpanjangan dan penyedia transaksi. Paket Lifetime USD 20 dan bulanan USD 2 tetap tercatat sebagai rancangan produk. [Brief awal](../docs/PRODUCT-BRIEF.md)
 
 ## Keputusan yang memengaruhi publikasi
 
@@ -64,4 +66,4 @@ Centang setelah bukti tersedia. Catat tautan ke tugas, nomor rilis dan penanggun
 
 ## Hubungan dengan draf awal
 
-Gunakan [kebutuhan](../REQUIREMENTS.md) dan [keputusan](../DECISIONS.md) untuk membaca maksud produk. [Gambaran sistem](../SYSTEM-OVERVIEW.md), [workflow](../WORKFLOWS.md), [flowchart](../FLOWCHART.md) dan [roadmap awal](../ROADMAP.md) mencatat arah sebelumnya. Folder ini menerjemahkannya menjadi pekerjaan teknis. Saat ada keputusan baru, perbarui log keputusan, dokumen pemilik detail, dan skenario penerimaan yang terkait.
+Gunakan [kebutuhan](../docs/REQUIREMENTS.md) dan [keputusan](../docs/DECISIONS.md) untuk membaca maksud produk. [Gambaran sistem](../docs/SYSTEM-OVERVIEW.md), [workflow](../docs/WORKFLOWS.md), [flowchart](../docs/FLOWCHART.md) dan [roadmap awal](../docs/ROADMAP.md) mencatat arah sebelumnya. Folder ini menerjemahkannya menjadi pekerjaan teknis. Saat ada keputusan baru, perbarui log keputusan, dokumen pemilik detail, dan skenario penerimaan yang terkait.
