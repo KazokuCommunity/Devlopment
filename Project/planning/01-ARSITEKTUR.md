@@ -42,7 +42,7 @@ Garis menggambarkan pemanggil dan penerima. Caddy mengarahkan permintaan web ke 
 | Bagian | Pilihan | Alasan dan konsekuensi |
 |---|---|---|
 | Website | Pertahankan HTML, CSS dan WebP saat ini. Tambah TypeScript dengan Vite ketika API tersedia | Konten utama bisa dibaca meski jaringan API terganggu. Hasil build berupa berkas statis. [Vite](https://vite.dev/guide/static-deploy) |
-| Panel dan UI desktop | Svelte 5, TypeScript ketat, Vite, pnpm dengan lockfile | Form, navigasi dan status unduhan perlu interaksi. Bagikan komponen kecil dan tipe, pisahkan aturan akses dan tema. Node.js hanya dibutuhkan pada proses build UI. [Svelte](https://svelte.dev/docs/svelte/overview) |
+| Panel dan UI desktop | Svelte 5, TypeScript ketat, Vite, bun dengan lockfile | Form, navigasi dan status unduhan perlu interaksi. Bagikan komponen kecil dan tipe, pisahkan aturan akses dan tema. Node.js hanya dibutuhkan pada proses build UI. [Svelte](https://svelte.dev/docs/svelte/overview) |
 | Desktop | Rust stable, Tauri 2, Tokio, reqwest dengan TLS, Serde, penyimpanan rahasia OS | Rust mengelola berkas dan proses game. WebView bawaan mengurangi kebutuhan membundel mesin browser. Perbedaan WebView2 dan WebKitGTK perlu diuji di masing-masing OS. [Prasyarat Tauri](https://v2.tauri.app/start/prerequisites/) |
 | Backend dan CLI | Go dengan `net/http`, `slog`, `context`, Cobra untuk CLI | Satu modul untuk API, pekerja, klien CLI dan migrasi. Build biner native di Windows dan Linux. Pisahkan peran operator dari proses layanan. [Go HTTP](https://pkg.go.dev/net/http) |
 | Data | PostgreSQL 17, pgx v5, sqlc, migrasi SQL dengan Goose | Batas unik, transaksi serta kunci baris melindungi keputusan simultan. Gunakan antrean tabel outbox sampai ada bukti beban yang menuntut broker. [Dukungan PostgreSQL](https://www.postgresql.org/support/versioning/) |
@@ -82,7 +82,7 @@ Di workspace ini root Git berada satu tingkat di atas `Project/`. Saat memakai G
 - UI menyatakan niat pengguna dan menampilkan hasil. API memeriksa identitas, izin, konflik dan versi setiap kali ada perubahan. Pekerja mengirim efek samping setelah transaksi berhasil.
 - Klien desktop menyimpan profil kustom dan preferensi secara lokal. Rahasia Microsoft, kunci tanda tangan privat, dan kredensial database berada di pemiliknya masing-masing. [Data dan akses](07-DATA-AKSES.md)
 - Nomor versi website, API, launcher, modpack, adapter, NeoForge dan Minecraft terpisah. Catat kombinasi yang telah diuji dalam satu catatan rilis. Kanal awal adalah `candidate` untuk penguji dan `stable` untuk publik. [Deployment](11-DEPLOYMENT.md)
-- Kunci versi konkret pada saat F0 di `go.mod`, `go.sum`, `rust-toolchain.toml`, `Cargo.lock`, `pnpm-lock.yaml`, Gradle Wrapper dan digest image. Saat upgrade, uji matriks ulang. [Riwayat Go](https://go.dev/doc/devel/release)
+- Kunci versi konkret pada saat F0 di `go.mod`, `go.sum`, `rust-toolchain.toml`, `Cargo.lock`, `bun-lock.yaml`, Gradle Wrapper dan digest image. Saat upgrade, uji matriks ulang. [Riwayat Go](https://go.dev/doc/devel/release)
 
 ---
 
