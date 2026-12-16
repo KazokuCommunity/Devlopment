@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "Split Studio",
+  "theme": "Hum, adapted to the Kazoku mockup",
+  "axes": "light/serif/vermilion",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "colophon block",
+  "imagery": "Generated riverside village and local launcher mockup",
+  "photos": [],
+  "entry": "public landing",
+  "fingerprint": "torii-river-cream",
+  "sections": [
+   "hero",
+   "guide",
+   "community",
+   "release",
+   "questions",
+   "footer"
+  ],
+  "signature": "Red torii above a voxel river",
+  "waived": [],
+  "prompt": "Landing page komunitas Kazoku",
+  "date": "2026-12-16",
+  "mode": "build"
+ }
+]
