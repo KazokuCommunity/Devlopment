@@ -17,6 +17,7 @@ Gunakan dokumen ini untuk membedakan keputusan produk yang sudah disampaikan dar
 | D-009 | Support dapat menambahkan mod apa pun, tetapi tidak dapat menghapus mod bawaan modpack resmi. Profil kustom boleh dicoba untuk masuk server dan kompatibilitasnya menjadi tanggung jawab pengguna. | Pisahkan profil resmi dan kustom; sediakan saran kembali ke profil resmi jika ditolak server. |
 | D-010 | Ada hak Support Lifetime USD 20 dan bulanan USD 2 per periode bulanan. Hak diperoleh melalui konfirmasi admin. | ZokuService menyimpan jenis hak dan masa aktif; detail pembayaran ditunda. |
 | D-011 | ZokuService CLI ditujukan untuk Windows dan Linux. Kandidat bahasa yang disebutkan adalah C++, Rust, Go, dan Java; bahasa belum dipilih. | Pilihan teknologi masih terbuka. |
+| D-012 | Gunakan [Modrinth App](https://modrinth.com/app) sebagai referensi ZokuLauncher. | [Usulan antarmuka dan alur bermain](../planning/04A-REFERENSI-MODRINTH.md) mengikuti batas API ZokuService, ZokuAccount dan profil pada D-002, D-005 dan D-009. |
 
 ## Rekomendasi kerja
 
@@ -45,3 +46,4 @@ Rekomendasi berikut bukan keputusan pengguna:
 ## Riwayat
 
 - 2026-12-16 — Baseline awal dibuat dari draft proyek dan jawaban pemilik proyek.
+- 2026-12-16 — Modrinth App dipilih sebagai referensi launcher pada D-012.

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZokuLauncher · Prototipe interaktif Kazoku</title>
+  <link rel="icon" href="../../draf/kazoku-website/assets/torii.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="launcher.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10M8 5l9 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  </svg>
+  <aside>
+    <div class="brand"><img src="../../draf/kazoku-website/assets/torii.svg" width="36" height="36" alt="">ZokuLauncher</div>
+    <nav aria-label="Navigasi utama">
+      <button data-page="beranda" aria-current="page"><svg aria-hidden="true"><use href="#home"/></svg>Beranda</button>
+      <button data-page="profil"><svg aria-hidden="true"><use href="#box"/></svg>Profil</button>
+      <button data-page="unduhan"><svg aria-hidden="true"><use href="#download"/></svg>Unduhan <small id="percent"></small></button>
+      <button data-page="pengaturan"><svg aria-hidden="true"><use href="#settings"/></svg>Pengaturan</button>
+    </nav>
+    <div class="account"><i aria-hidden="true"></i><div><strong>Aki</strong><small>ZokuAccount</small></div></div>
+  </aside>
+  <main>
+    <header>
+      <h1 id="title" tabindex="-1">Beranda</h1>
+      <label class="scenario">Simulasi
+        <select id="scenario">
+          <option value="ready">Siap bermain</option>
+          <option value="install">Instalasi baru</option>
+          <option value="update">Pembaruan</option>
+          <option value="repair">Mod inti rusak</option>
+          <option value="conflict">Mod bentrok</option>
+          <option value="regular">Tanpa Support</option>
+        </select>
+      </label>
+    </header>
+    <noscript>Aktifkan JavaScript untuk mencoba simulasi lokal ini.</noscript>
+    <section id="beranda">
+      <div class="banner">
+        <div class="status"><span class="dot"></span>Server online</div>
+        <div class="hero">
+          <div><p id="chosen">Profil resmi</p><h2>Modpack Kazoku</h2><p>Java Edition 1.21.1 &nbsp;·&nbsp; NeoForge</p></div>
+          <button id="primary" class="primary"><svg aria-hidden="true"><use href="#play"/></svg><span>Main</span></button>
+        </div>
+      </div>
+      <div class="summary"><span id="summary" role="status"></span><button class="link" data-page="unduhan" id="progressLink" hidden>Lihat unduhan</button></div>
+      <div class="heading"><h2>Profil saya</h2><button class="link" data-page="profil">Kelola profil <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      <div class="profiles">
+        <label>
+          <img class="tile" src="../../draf/kazoku-website/assets/torii.svg" alt="">
+          <span><strong>Profil resmi</strong><small>Mod inti terkunci</small></span>
+          <input type="radio" name="profile" value="official" checked>
+        </label>
+        <label>
+          <svg class="tile flower" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="#ffaeae" d="M6 1h4v2h2v2h3v5h-3v3h-2v2H6v-2H4v-3H1V5h3V3h2z"/>
+            <path fill="#ef7583" d="M4 5h2v2h4V5h2v2h-2v3h2v2h-2v-2H6v2H4v-2h2V7H4z"/>
+            <path fill="#ffdf8a" d="M7 7h2v2H7z"/>
+          </svg>
+          <span><strong>Profil kustom</strong><small id="customInfo"></small></span>
+          <input type="radio" name="profile" value="custom">
+        </label>
+      </div>
+      <p id="warning" hidden>Kompatibilitas mod tambahan menjadi tanggung jawabmu. Jika server menolak, coba profil resmi.</p>
+    </section>
+    <section id="profil" hidden>
+      <div class="heading">
+        <h2 id="profileName"></h2>
+        <button class="link" data-page="beranda">Pilih profil <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="tabs" aria-label="Rincian profil" role="group">
+        <button data-tab="mods">Mod</button><button data-tab="installation">Instalasi</button><button data-tab="log">Log</button>
+      </div>
+      <div id="mods">
+        <h3>Mod inti</h3>
+        <div class="row"><span>Kazoku Core<small>Diatur oleh ZokuService</small></span><svg aria-label="Terkunci" role="img"><use href="#lock"/></svg></div>
+        <div class="row"><span>Kazoku World<small>Diatur oleh ZokuService</small></span><svg aria-label="Terkunci" role="img"><use href="#lock"/></svg></div>
+        <div id="extras" hidden>
+          <h3>Tambahan saya</h3>
+          <p>Simulasi memakai satu mod contoh. Kamu bisa menambah, menonaktifkan, atau menghapusnya.</p>
+          <div class="row"><span>Cahaya Sakura<small id="extraStatus"></small></span>
+            <div class="actions"><button id="toggleMod"></button><button id="removeMod">Hapus</button></div>
+          </div>
+        </div>
+      </div>
+      <div id="installation" hidden>
+        <div class="row"><span>Modpack Kazoku<small id="version"></small></span><button id="repair">Perbaiki</button></div>
+        <p>Perbaikan memeriksa berkas inti. Dunia, pengaturan pribadi dan mod tambahan tetap tersimpan.</p>
+      </div>
+      <div id="log" hidden>
+        <h3>Sesi terakhir</h3>
+        <pre id="logText"></pre>
+        <button class="primary" id="fallback" hidden>Coba profil resmi</button>
+      </div>
+    </section>
+    <section id="unduhan" hidden>
+      <h2 id="transferTitle"></h2>
+      <div id="job">
+        <div class="row"><span>Modpack Kazoku<small id="jobInfo"></small></span><strong id="progressValue"></strong></div>
+        <progress id="progress" max="100" value="0" aria-label="Unduhan modpack"></progress>
+        <div class="actions"><button id="pause">Jeda</button><button id="cancel">Batalkan</button></div>
+      </div>
+      <button class="link back" data-page="beranda">Kembali ke Beranda <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
+    <section id="pengaturan" hidden>
+      <h2>Akun dan Java</h2>
+      <div class="row"><span>ZokuAccount<small>Aki</small></span><span id="support"></span></div>
+      <div class="row"><span>Akun Minecraft<small>Microsoft · Aki</small></span>Terhubung</div>
+      <div class="row"><span>Java 21 x64<small>Sesuai dengan rilis modpack</small></span>Terdeteksi</div>
+      <p>Prototipe lokal ini menggunakan akun dan versi contoh. Ganti skenario di menu Simulasi untuk mencoba kondisi lain.</p>
+    </section>
+  </main>
+  <dialog aria-labelledby="resultTitle">
+    <h2 id="resultTitle"></h2><p id="resultMessage"></p>
+    <form method="dialog" class="actions">
+      <button value="close" aria-label="Tutup" class="close">×</button>
+      <button value="log">Lihat log</button>
+      <button value="official" class="primary">Coba profil resmi</button>
+      <button value="finish" class="primary">Akhiri simulasi</button>
+    </form>
+  </dialog>
+</body>
+</html>

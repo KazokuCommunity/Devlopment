@@ -4,6 +4,8 @@
 
 **Target awal** adalah aplikasi Windows x86-64 dan Linux x86-64 yang dapat memasang, memperbaiki dan menjalankan profil Kazoku. Gunakan [mockup launcher](../docs/assets/zoku-launcher-mockup.png) untuk merancang Beranda, Profil dan Pengaturan. Pastikan semua platform yang ditawarkan benar-benar lulus [matriks penerimaan](10-PENGUJIAN.md).
 
+**Rujukan antarmuka** — gunakan [adaptasi Modrinth App](04A-REFERENSI-MODRINTH.md) dan [prototipe interaktif](prototipe-launcher/index.html) untuk melihat cara pemain kembali ke profil terakhir, memantau unduhan dan memulihkan instalasi. ZokuService tetap menentukan rilis aktif dan hak Support.
+
 ## Batas antarmuka dan proses native
 
 | Bagian | Implementasi |
@@ -14,7 +16,7 @@
 | Penyimpanan | Secret Service di Linux atau Credential Manager di Windows untuk rahasia. Preferensi dan penunjuk versi aktif per akun di direktori data aplikasi. Jika tempat rahasia terkunci, gunakan sesi memori |
 | Distribusi | Installer NSIS Windows dan AppImage Linux. Sertakan artefak updater yang sesuai dan tanda tangan dari pipeline rilis. [Updater Tauri](https://v2.tauri.app/plugin/updater/) |
 
-Perintah IPC yang direncanakan meliputi `sign_in`, `get_profile_status`, `prepare_profile`, `cancel_download`, `repair_profile`, `launch_game` dan `sign_out`. UI mengirim ID profil atau rilis. Rust memetakan ID ke lokasi aman dan tujuan server yang dikenal. Kirim peristiwa kemajuan per pekerjaan dan batasi laju pembaruan tampilan.
+Perintah IPC yang direncanakan meliputi `sign_in`, `get_profile_status`, `prepare_profile`, `pause_download`, `resume_download`, `cancel_download`, `repair_profile`, `launch_game` dan `sign_out`. UI mengirim ID profil, rilis atau pekerjaan. Rust memeriksa kepemilikan, memetakan ID ke lokasi aman dan membatasi tujuan server. Kirim peristiwa kemajuan per pekerjaan dan batasi laju pembaruan tampilan. Saat pemain berpindah layar, Rust tetap menjalankan unduhan dan menyimpan statusnya.
 
 ## Build desktop dengan Bun dan Tauri
 

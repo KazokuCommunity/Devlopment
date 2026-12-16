@@ -54,21 +54,36 @@ sequenceDiagram
     participant F as Sumber berkas
     participant G as Game dan server
     P->>L: Buka aplikasi
-    L->>I: Mulai login perangkat
-    P->>I: Setujui dari browser
-    I-->>L: Token perangkat setelah polling
+    opt Sesi ZokuAccount perlu diotorisasi
+        L->>I: Mulai login perangkat
+        P->>I: Setujui dari browser
+        I-->>L: Token perangkat setelah polling
+    end
     L->>S: GET /me
     S-->>L: Status dan Support
-    P->>L: Pilih identitas game di Pengaturan
-    L->>M: Login resmi dan periksa akses Java
+    L-->>P: Beranda dengan profil terakhir yang diizinkan
+    opt Belum ada identitas game
+        P->>L: Pilih identitas game di Pengaturan
+    end
+    L->>M: Validasi sesi resmi dan akses Java
     M-->>L: Profil dan sesi game
+    L->>S: GET /public/servers/kazoku
     L->>S: GET /servers/kazoku/active-release
     L->>S: GET /releases/{id}/manifest
     L->>L: Verifikasi tanda tangan dan hitung selisih
-    L->>S: POST /releases/{id}/download-links
-    L->>F: Ambil berkas yang diperlukan
-    L->>L: Cek hash lalu aktifkan versi lengkap
+    opt Perlu memasang, memperbarui atau memperbaiki
+        L-->>P: Tampilkan ukuran dan versi tujuan
+        P->>L: Pasang, Perbarui atau Perbaiki
+        L->>S: POST /releases/{id}/download-links
+        L->>F: Ambil berkas yang diperlukan
+        L-->>P: Progres di Unduhan
+        L->>L: Cek hash lalu aktifkan versi lengkap
+    end
     P->>L: Main
+    opt Profil kustom
+        L->>S: GET /me
+        S-->>L: Konfirmasi Support aktif
+    end
     L->>G: Jalankan instance dan hubungkan ke server
     G->>G: Verifikasi sesi, UUID, whitelist dan kompatibilitas
     alt Diterima
@@ -79,7 +94,7 @@ sequenceDiagram
     end
 ```
 
-Jika login resmi gagal, berhenti sebelum mencoba koneksi publik. Untuk masalah whitelist, arahkan ke staf. Untuk konflik instalasi, periksa berkas yang gagal dan pertahankan versi yang sudah lengkap. [Launcher](04-ZOKULAUNCHER.md) · [Server](08-SERVER-MODPACK.md)
+Jika login resmi gagal, berhenti sebelum mencoba koneksi publik. Untuk masalah whitelist, arahkan ke staf. Untuk konflik instalasi, periksa berkas yang gagal dan pertahankan versi yang sudah lengkap. Bila hak kustom belum terkonfirmasi, ikuti alur E. [Tindakan di Beranda](04A-REFERENSI-MODRINTH.md#beranda-dan-unduhan) · [Launcher](04-ZOKULAUNCHER.md) · [Server](08-SERVER-MODPACK.md)
 
 ## C. Staf mengubah whitelist
 

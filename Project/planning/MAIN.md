@@ -28,6 +28,7 @@ Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI ja
 | 02 | [Tahap kerja dan persiapan lokal](02-TAHAP-KERJA.md) | Urutan pembuatan, tugas awal, dan syarat pindah tahap |
 | 03 | [Kazoku Website dan ZokuPanel](03-WEBSITE-PANEL.md) | Frontend publik, login, dan pekerjaan staf |
 | 04 | [ZokuLauncher](04-ZOKULAUNCHER.md) | Desktop Rust, akun, instalasi, profil, dan pembaruan |
+| 04A | [Referensi Modrinth untuk ZokuLauncher](04A-REFERENSI-MODRINTH.md) | [Prototipe interaktif](prototipe-launcher/index.html), alur bermain, unduhan, dan pemulihan profil |
 | 05 | [ZokuService](05-ZOKUSERVICE.md) | Backend Go, proses latar, CLI, Discord, dan kendali sistem |
 | 06 | [Kontrak API](06-KONTRAK-API.md) | Endpoint, contoh payload, kesalahan, dan kompatibilitas |
 | 07 | [Data dan hak akses](07-DATA-AKSES.md) | ZokuAccount, struktur PostgreSQL, izin, dan Support |
@@ -40,7 +41,7 @@ Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI ja
 ## Titik awal dan batas keputusan
 
 - **Sudah ada** — halaman HTML/CSS dan aset lokal, popover Log in/Sign up berisi informasi, status menunggu installer, [mockup website](../docs/assets/kazoku-website-mockup.png) dan [mockup desktop](../docs/assets/zoku-launcher-mockup.png). Semua endpoint, perintah baru, diagram produksi dan tahapan di folder ini masih berupa rancangan.
-- **Sudah disepakati** — Java Edition, NeoForge mengikuti modpack, ZokuAccount wajib untuk launcher, panel khusus staf, mod inti terkunci, profil kustom Support bisa menambah mod apa pun. Saat server menolak profil kustom, arahkan pemain ke profil resmi. [Keputusan D-001 sampai D-011](../docs/DECISIONS.md)
+- **Sudah disepakati** — Java Edition, NeoForge mengikuti modpack, ZokuAccount wajib untuk launcher, panel khusus staf, mod inti terkunci, profil kustom Support bisa menambah mod apa pun. Saat server menolak profil kustom, arahkan pemain ke profil resmi. Modrinth App menjadi referensi desain dan alur ZokuLauncher. [Keputusan D-001 sampai D-012](../docs/DECISIONS.md)
 - **Pilihan teknis rencana ini** — satu repositori, satu backend Go modular, satu basis data bisnis, layanan identitas Keycloak, desktop Windows dan Linux x86-64 sebagai target awal. Gunakan hasil uji perangkat dan daftar mod untuk mengunci versi. [Dasar pemilihan](01-ARSITEKTUR.md)
 - **Ditunda** — alur pembayaran, perpanjangan dan penyedia transaksi. Paket Lifetime USD 20 dan bulanan USD 2 tetap tercatat sebagai rancangan produk. [Brief awal](../docs/PRODUCT-BRIEF.md)
 
