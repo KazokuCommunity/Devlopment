@@ -24,7 +24,7 @@ flowchart LR
     W -->|HTTPS| API
     P -->|HTTPS| API
     R -->|HTTPS| API
-    API <-->|OIDC| ID[Keycloak]
+    API <-->|OIDC| ID[Logto]
     R -->|Via browser| ID
     R --> MS[Microsoft dan Minecraft]
     R -->|URL dari API| Files[Penyimpanan rilis]
@@ -35,7 +35,7 @@ flowchart LR
     MC -->|Adapter server dan mTLS| API
 ```
 
-Garis menggambarkan pemanggil dan penerima. Caddy mengarahkan permintaan web ke API berdasarkan host. Hanya ZokuService yang membaca dan menulis tabel bisnis. Database identitas milik Keycloak terpisah. Proses game memiliki dunia dan progres pemain. [Urutan pesan](09-ALUR-INTEGRASI.md)
+Garis menggambarkan pemanggil dan penerima. Caddy mengarahkan permintaan web ke API berdasarkan host. Hanya ZokuService yang membaca dan menulis tabel bisnis. Database identitas milik Logto terpisah. Proses game memiliki dunia dan progres pemain. [Urutan pesan](09-ALUR-INTEGRASI.md)
 
 ## Pilihan teknologi
 
@@ -48,7 +48,7 @@ Garis menggambarkan pemanggil dan penerima. Caddy mengarahkan permintaan web ke 
 | Pengembangan Rust | Blaze dari Indexable untuk kompilasi inkremental, CodeLLDB atau Visual Studio Windows Debugger untuk breakpoint | Blaze menggunakan kembali hasil kompilasi yang masih berlaku. Rust stable dan Cargo menjadi pembanding kompatibilitas serta jalur cadangan untuk Tauri. [Blaze](https://github.com/indexable-inc/blaze) · [Debugging Tauri](https://v2.tauri.app/develop/debug/vscode/) |
 | Backend dan CLI | Go dengan `net/http`, `slog`, `context`, Cobra untuk CLI | Satu modul untuk API, pekerja, klien CLI dan migrasi. Build biner native di Windows dan Linux. Pisahkan peran operator dari proses layanan. [Go HTTP](https://pkg.go.dev/net/http) |
 | Data | PostgreSQL 17, pgx v5, sqlc, migrasi SQL dengan Goose | Batas unik, transaksi serta kunci baris melindungi keputusan simultan. Gunakan antrean tabel outbox sampai ada bukti beban yang menuntut broker. [Dukungan PostgreSQL](https://www.postgresql.org/support/versioning/) |
-| Akun | Keycloak, OpenID Connect, SMTP untuk verifikasi dan pemulihan | Mengurangi kode pengelolaan kredensial. Ada biaya memori, pemeliharaan dan cadangan tambahan. Go tetap menentukan hak Kazoku. [Keycloak OIDC](https://www.keycloak.org/securing-apps/oidc-layers) |
+| Akun | Logto OSS, OpenID Connect, penyedia email untuk verifikasi dan pemulihan | Logto mengelola kredensial dan sesi identitas. Go tetap menentukan hak Kazoku. Host Logto dan basis data identitas perlu dipelihara serta dicadangkan. [Deployment Logto](https://docs.logto.io/logto-oss/deployment-and-configuration) |
 | Kontrak | REST JSON melalui HTTPS, OpenAPI 3.1, JSON Schema untuk manifest | Dokumentasikan bentuk data sebelum frontend dan backend berpisah. Klien desktop lama perlu tetap dikenali saat rollout. [OpenAPI](https://spec.openapis.org/oas/v3.1.0.html) |
 | Minecraft | Java, NeoForge, Gradle Wrapper untuk adapter khusus server | Mengikuti API native game. Bangun adapter untuk pasangan Minecraft dan loader yang dipilih modpack. [NeoForge](https://docs.neoforged.net/docs/gettingstarted/) |
 | Distribusi | Amazon S3 dengan objek berversi, URL sementara, SHA-256, tanda tangan manifest Ed25519, updater Tauri | Berkas besar diunduh langsung. Layanan menentukan versi yang boleh diperoleh. Pisahkan kunci metadata modpack dan updater. [URL bertanda tangan](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) |

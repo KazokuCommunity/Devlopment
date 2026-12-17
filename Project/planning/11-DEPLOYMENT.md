@@ -12,12 +12,12 @@ flowchart TB
     subgraph A["Host aplikasi Linux"]
         C --> Web[Website dan panel statis]
         C --> API[ZokuService API]
-        C --> IdP[Keycloak]
+        C --> IdP[Logto]
         Worker[Pekerja ZokuService]
     end
     API --> AppDB[(PostgreSQL kazoku)]
     Worker --> AppDB
-    IdP --> IdDB[(PostgreSQL keycloak)]
+    IdP --> IdDB[(PostgreSQL logto)]
     IdP --> SMTP[Email transaksional]
     API --> S3[Bucket rilis privat]
     Users -->|URL sementara| S3
@@ -33,18 +33,19 @@ flowchart TB
     World --> Backup[Cadangan terenkripsi di lokasi terpisah]
 ```
 
-Gunakan layanan PostgreSQL terkelola dengan koneksi privat dan kemampuan pemulihan titik waktu. Satu klaster boleh memuat dua database berizin terpisah. Kelola Caddy, API, worker dan Keycloak dengan Compose pada host aplikasi. Kelola proses game dengan unit systemd pada host game. Siapkan sumber daya berdasarkan pengukuran Java, jumlah pemain sasaran, ukuran dunia, ruang untuk dua versi berkas dan cadangan. [Compose produksi](https://docs.docker.com/compose/how-tos/production/) · [Pemulihan PostgreSQL](https://www.postgresql.org/docs/17/continuous-archiving.html)
+Gunakan layanan PostgreSQL terkelola dengan koneksi privat dan kemampuan pemulihan titik waktu. Satu klaster boleh memuat dua database berizin terpisah. Kelola Caddy, API, worker dan Logto dengan Compose pada host aplikasi. Logto berjalan sebagai layanan mandiri dari image resmi yang versinya dikunci. Bun tetap dipakai untuk workspace frontend Kazoku. Kelola proses game dengan unit systemd pada host game. Siapkan sumber daya berdasarkan pengukuran Java, jumlah pemain sasaran, ukuran dunia, ruang untuk dua versi berkas dan cadangan. [Compose produksi](https://docs.docker.com/compose/how-tos/production/) · [Pemulihan PostgreSQL](https://www.postgresql.org/docs/17/continuous-archiving.html)
 
 ### Pemetaan jaringan
 
-Ganti semua nama `.example` dengan domain milik Kazoku sebelum membuat sertifikat. Buat padanan staging dengan realm, kredensial, data, bucket dan dunia sendiri.
+Ganti semua nama `.example` dengan domain milik Kazoku sebelum membuat sertifikat. Buat padanan staging dengan instans Logto, issuer, kredensial, data, bucket dan dunia sendiri.
 
 | Tujuan | Layanan | Ketentuan |
 |---|---|---|
 | `kazoku.example` | Berkas statis, `/downloads`, `/auth/*`, API publik dan data diri | Proxy hanya rute web yang dibutuhkan. Callback login sama persis dengan registrasi OIDC |
 | `panel.kazoku.example` | Login staf, pemeriksaan sesi, UI dan API staf | Kecualikan jalur login dan callback dari pemeriksaan awal untuk menghindari loop |
 | `api.kazoku.example` | API v1 untuk desktop/CLI dan `/updates/*` | Publikasikan hanya rute klien. Lindungi operasi administrasi dengan identitas staf |
-| `id.kazoku.example` | Login, pendaftaran dan pemulihan Keycloak | Tetapkan hostname dan proxy headers. Konsol admin dan metrik hanya di jaringan operasi. [Keycloak di belakang proxy](https://www.keycloak.org/server/reverseproxy) |
+| `id.kazoku.example` | Login, pendaftaran dan pemulihan Logto | Arahkan ke core Logto dengan `ENDPOINT` publik dan header proxy HTTPS yang benar. [Deployment Logto](https://docs.logto.io/logto-oss/deployment-and-configuration) |
+| `id-admin.kazoku.example` | Konsol admin Logto | Batasi ke jaringan operasi, gunakan `ADMIN_ENDPOINT` yang cocok dan jangan publikasikan port admin langsung. [Konfigurasi Logto](https://docs.logto.io/concepts/core-service/configuration) |
 | `play.kazoku.example` | Host game, contoh port TCP 25565 | Arahkan langsung ke game. Gunakan verifikasi resmi untuk cakupan publik di [MAIN](MAIN.md) |
 | Jaringan privat | PostgreSQL, metrik, operasi host dan `/api/v1/internal/*` | Akses adapter memakai mTLS, ID sertifikat harus sesuai dengan server sasaran |
 
@@ -56,7 +57,7 @@ Pada host aplikasi, sediakan port web 80/443 untuk Caddy, simpan data sertifikat
 2. **Siapkan mesin.** Gunakan akun OS khusus proses, akses administrasi terbatas, sinkronisasi waktu, ruang data persisten dan kebijakan restart. Catat jalur konfigurasi, lokasi data dunia dan lokasi backup di inventaris operasi privat.
 3. **Siapkan rahasia.** Sediakan kredensial DB dan migrator terpisah, OIDC web/panel, SMTP, objek rilis, URL webhook dan sertifikat adapter. Kelola kunci privat penandatanganan hanya pada pekerjaan rilis terlindungi. Sediakan salinan pemulihan terenkripsi terpisah untuk material kritis.
 4. **Siapkan penyimpanan.** Pisahkan area unggah draf, artefak stabil dan backup. Gunakan versi objek, kebijakan retensi dan larangan penimpaan rilis aktif. Lampirkan hash dan informasi sumber. Sediakan akses browser untuk unduhan yang dikendalikan ZokuService.
-5. **Bangun lingkungan staging lebih dahulu.** Konfigurasikan DNS dan TLS, mulai DB dan Keycloak, daftarkan klien, tes email pemulihan, jalankan migrasi aplikasi, hidupkan API dan pekerja. Bootstrap staf pertama. Ulangi dari konfigurasi berversi untuk produksi.
+5. **Bangun lingkungan staging lebih dahulu.** Konfigurasikan DNS dan TLS, siapkan database Logto dengan langkah inisialisasi atau perubahan skema yang sesuai versi image, mulai Logto, daftarkan aplikasi web, panel, desktop, CLI serta API resource, tes email pemulihan, jalankan migrasi aplikasi, hidupkan API dan pekerja. Bootstrap staf pertama. Ulangi dari konfigurasi berversi untuk produksi. [Deployment Logto](https://docs.logto.io/logto-oss/deployment-and-configuration)
 6. **Pasang game.** Ambil server dan loader dari sumber yang diizinkan, pastikan EULA ditinjau pengelola, pasang mod sesuai sisi, muat adapter, aktifkan verifikasi sesi dan whitelist, lalu periksa revisi dan heartbeat. [Rincian server](08-SERVER-MODPACK.md)
 7. **Siapkan pengamatan.** Hubungkan log, metrik privat, alarm eksternal, cadangan database dan dunia serta penerima laporan. Lakukan pemulihan ke target terpisah sebelum menyentuh dunia aktif. [Operasi](12-OPERASI.md)
 
@@ -67,7 +68,7 @@ Pada host aplikasi, sediakan port web 80/443 untuk Caddy, simpan data sertifikat
 | Website dan panel | `PUBLIC_ORIGIN`, `API_BASE_PATH` | Nilai publik untuk build atau konfigurasi runtime |
 | API Go | `DATABASE_URL`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `WEB_CLIENT_SECRET`, `PANEL_CLIENT_SECRET`, `SESSION_KEY` | Pengelola rahasia host dan konfigurasi per lingkungan |
 | Worker | `DATABASE_URL`, `RELEASE_BUCKET`, `DISCORD_WEBHOOK_URL` | Identitas mesin dengan hak minimum dan rahasia lingkungan |
-| Keycloak | `KC_HOSTNAME`, `KC_DB_URL`, `KC_DB_USERNAME`, `KC_DB_PASSWORD` | Basis data identitas dan alamat publik sesuai lingkungan |
+| Logto | `DB_URL`, `ENDPOINT`, `ADMIN_ENDPOINT`, `TRUST_PROXY_HEADER` | Basis data identitas dan alamat publik sesuai lingkungan. Kunci dan rahasia tambahan mengikuti konfigurasi Logto yang dipakai. [Konfigurasi resmi](https://docs.logto.io/concepts/core-service/configuration) |
 | Launcher | `API_ORIGIN`, ID publik OIDC dan Microsoft, kunci publik updater dan manifest | Dipasang saat build. Pastikan seluruh nilai layak terlihat oleh pengguna |
 | Adapter | `SERVER_ID`, `INTERNAL_API_ORIGIN`, lokasi sertifikat dan kunci privat | Konfigurasi host game yang hanya dapat dibaca proses terkait |
 

@@ -8,25 +8,25 @@
 
 | Pemakai | Alur autentikasi yang dipilih | Di mana sesi disimpan |
 |---|---|---|
-| Situs publik | ZokuService memulai OIDC Authorization Code + PKCE. Keycloak menangani daftar, verifikasi email, login dan pemulihan | Cookie `__Host-zoku` berisi ID sesi acak. Data sesi ada di backend |
+| Situs publik | ZokuService memulai OIDC Authorization Code + PKCE. Logto menangani daftar, verifikasi email, login dan pemulihan | Cookie `__Host-zoku` berisi ID sesi acak. Data sesi ada di backend |
 | Staf panel | Klien OIDC terpisah, MFA wajib, pemeriksaan status staf dan izin di Go | Cookie khusus host panel. Gunakan sesi pendek dan autentikasi ulang untuk perubahan sensitif |
-| Launcher dan CLI | Klien publik terpisah memakai OAuth Device Authorization. Tampilkan kode dan buka situs verifikasi di browser. Hormati interval polling, penolakan dan kedaluwarsa | Access token di memori. Refresh token yang dirotasi di penyimpanan rahasia OS bila tersedia. CLI meminta MFA staf |
+| Launcher dan CLI | Dua aplikasi Native Logto terpisah memakai OAuth Device Authorization. Tampilkan kode dan buka situs verifikasi di browser. Hormati interval polling, penolakan dan kedaluwarsa | Access token di memori. Refresh token yang dirotasi di penyimpanan rahasia OS bila tersedia. CLI meminta MFA staf |
 | Akun Microsoft untuk game | Browser sistem dan PKCE dengan registrasi Microsoft milik aplikasi. Periksa profil game yang berhak secara terpisah | Token game di proses native atau penyimpanan rahasia OS, terpisah dari sesi ZokuAccount |
 | Adapter game | Sertifikat klien per server yang dipetakan ke `server_id` | Kunci privat hanya pada akun proses game. Rotasi dan cabut per host |
 | CI rilis | Identitas mesin terbatas pada target dan lingkungan | Perolehan kredensial saat job rilis. Akun CI unggah tidak memegang hak promosi publik |
 
-Konfigurasi Keycloak mencakup realm terpisah per lingkungan, klien website, panel, desktop dan CLI, audience API, URI callback eksplisit, SMTP, kebijakan sesi dan MFA. Cocokkan `issuer`, audience, tanda tangan dengan kunci publik issuer, waktu kedaluwarsa dan klien yang diizinkan. Untuk staf, periksa bukti MFA dan peran bisnis saat ini. [OIDC Keycloak](https://www.keycloak.org/securing-apps/oidc-layers) · [Aplikasi native](https://www.rfc-editor.org/rfc/rfc8252.html)
+Konfigurasi Logto mencakup instans terpisah per lingkungan, aplikasi Traditional Web untuk website dan panel, dua aplikasi Native dengan device flow untuk desktop dan CLI, API resource ZokuService, URI callback eksplisit, penyedia email, kebijakan sesi dan MFA. Daftarkan resource agar access token untuk API memiliki audience yang benar. Cocokkan `issuer`, audience, tanda tangan dengan JWKS, waktu kedaluwarsa dan klien yang diizinkan. Untuk staf, periksa bukti MFA dan peran bisnis saat ini. [Alur perangkat Logto](https://docs.logto.io/quick-starts/device-flow) · [Perlindungan API](https://docs.logto.io/api-protection/go/echo)
 
 ### Dari login ke akun aplikasi
 
 1. Browser mengawali sesi dengan `state`, `nonce` dan PKCE. Pada callback, Go memeriksa semua nilai, menukar kode, memverifikasi identitas dan merotasi sesi. Set cookie `Secure`, `HttpOnly`, `SameSite=Lax`, `Path=/` tanpa atribut Domain. Validasi Origin dan CSRF untuk perubahan melalui cookie.
-2. Buat atau ambil ZokuAccount berdasarkan pasangan unik `issuer` dan `subject` terverifikasi. Pastikan klien OIDC dalam realm menghasilkan subjek yang konsisten. Uji bahwa pemain yang sama di web dan launcher menerima `account_id` yang sama meski mengganti alamat email.
+2. Buat atau ambil ZokuAccount berdasarkan pasangan unik `issuer` dan `subject` terverifikasi. Pastikan seluruh aplikasi pada satu instans Logto menghasilkan subjek pengguna yang konsisten. Uji bahwa pemain yang sama di web dan launcher menerima `account_id` yang sama meski mengganti alamat email.
 3. Berikan peran dasar pemain. Bootstrap admin pertama sekali lewat perintah operator lokal dengan subjek terverifikasi dan audit. Tutup jalur bootstrap setelah admin aktif. Perubahan peran berikutnya memerlukan admin dan meninggalkan riwayat.
 4. Logout menghapus sesi lokal, mengakhiri sesi penyedia yang relevan, dan mencabut refresh token jika tersedia. Pemblokiran akun mencabut sesi Kazoku serta menolak permintaan baru berdasarkan status bisnis, termasuk bearer token yang masih berlaku.
 
 ## Model data PostgreSQL
 
-Gunakan dua database dan kredensial yang berbeda, `kazoku` dan `keycloak`. Migrasi ZokuService hanya mengubah `kazoku`. Gunakan ID yang stabil, `timestamptz` dan nomor `version` untuk objek yang dapat disunting bersama. [Database yang didukung Keycloak](https://www.keycloak.org/server/db)
+Gunakan dua database dan kredensial yang berbeda, `kazoku` dan `logto`. Migrasi ZokuService hanya mengubah `kazoku`. Gunakan ID yang stabil, `timestamptz` dan nomor `version` untuk objek yang dapat disunting bersama. Database Logto dikelola mengikuti [panduan deployment Logto](https://docs.logto.io/logto-oss/deployment-and-configuration).
 
 | Tabel | Kolom dan aturan utama |
 |---|---|

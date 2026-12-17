@@ -10,7 +10,7 @@
 |---|---|---|
 | Unit dan aturan domain | `go test`, `blaze test` untuk iterasi Rust, `cargo test --locked` sebagai pemeriksaan pembanding di CI, Vitest, JUnit melalui Gradle Wrapper | Setiap perubahan pemilik modul. Gunakan jam simulasi untuk masa berlaku dan retry |
 | Kontrak | Linter OpenAPI, validasi JSON Schema, contoh respons bersama | Saat kontrak atau klien berubah, bandingkan dengan versi produksi sebelumnya |
-| Integrasi | Go dengan PostgreSQL terisolasi, Keycloak uji, layanan berkas dan endpoint simulasi | Sebelum merge untuk transaksi, sesi, izin, migrasi, antrean dan kegagalan dependensi |
+| Integrasi | Go dengan PostgreSQL terisolasi, Logto uji, layanan berkas dan endpoint simulasi | Sebelum merge untuk transaksi, sesi, izin, migrasi, antrean dan kegagalan dependensi |
 | Web | Playwright, pemeriksaan aksesibilitas otomatis dan navigasi keyboard manual | Desktop dan ukuran ponsel, termasuk koneksi lambat, sesi habis dan kegagalan API |
 | Desktop dan game | Biner yang dikemas di mesin bersih, dunia staging, akun penguji berhak | Setiap kandidat OS, loader, modpack atau installer. Jalankan alur nyata meski UI sudah diliput tes otomatis |
 | Operasional | Uji beban API terkontrol, simulasi kegagalan, pemulihan di lingkungan terpisah | Sebelum publikasi pertama dan setelah perubahan infrastruktur atau format dunia |

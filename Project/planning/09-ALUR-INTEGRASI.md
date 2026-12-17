@@ -11,7 +11,7 @@ sequenceDiagram
     actor P as Pemain
     participant W as Website
     participant S as ZokuService
-    participant I as Keycloak
+    participant I as Logto
     participant B as Penyimpanan rilis
     P->>W: Buka landing page
     W->>S: GET /public/launcher-releases
@@ -48,7 +48,7 @@ Pemain dapat mengunduh lebih dahulu atau mendaftar lebih dahulu. Sesi browser su
 sequenceDiagram
     actor P as Pemain
     participant L as ZokuLauncher
-    participant I as Keycloak
+    participant I as Logto
     participant S as ZokuService
     participant M as Layanan resmi Minecraft
     participant F as Sumber berkas

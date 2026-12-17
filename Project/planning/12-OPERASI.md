@@ -8,7 +8,7 @@
 
 | Gejala | Sinyal | Tindakan awal |
 |---|---|---|
-| Website terbuka, akun gagal masuk | Keberhasilan callback, kegagalan penerbit token, waktu respons Keycloak dan SMTP | Bandingkan situs, launcher dan panel. Cocokkan waktu, issuer dan callback. Pertahankan informasi publik saat login terganggu |
+| Website terbuka, akun gagal masuk | Keberhasilan callback, kegagalan penerbit token, waktu respons Logto dan penyedia email | Bandingkan situs, launcher dan panel. Cocokkan waktu, issuer dan callback. Pertahankan informasi publik saat login terganggu |
 | API bermasalah | `livez` untuk proses, `readyz` untuk koneksi database dan kesiapan skema, distribusi latensi, 5xx dan pool koneksi | Hentikan promosi, periksa migrasi dan koneksi, lalu pulihkan revisi aplikasi bila sesuai |
 | Whitelist berbeda | Selisih revisi target/aktual, waktu heartbeat dan umur pekerjaan tertua | Periksa adapter, sertifikat dan hash snapshot. Bila pencabutan mendesak, gunakan konsol lokal dan catat tindakan |
 | Pemain gagal memperbarui | Kegagalan penerbitan URL, objek hilang, kesalahan hash, kegagalan installer per versi | Hentikan promosi, tutup distribusi artefak rusak dan periksa penyimpanan serta tanda tangan |
@@ -24,7 +24,7 @@ RPO adalah batas kehilangan data yang ditargetkan. RTO adalah waktu pemulihan ya
 
 | Sistem | Mekanisme | Target awal |
 |---|---|---|
-| Data Kazoku dan Keycloak | Cadangan otomatis, arsip log transaksi untuk pemulihan ke waktu tertentu, salinan terenkripsi terpisah, serta konfigurasi realm dan rahasia pemulihan | RPO 15 menit, RTO 2 jam |
+| Data Kazoku dan Logto | Cadangan otomatis, arsip log transaksi untuk pemulihan ke waktu tertentu, salinan terenkripsi terpisah, serta konfigurasi instans, aplikasi dan rahasia pemulihan | RPO 15 menit, RTO 2 jam |
 | Dunia Minecraft | Snapshot konsisten setiap jam, sebelum perubahan dan cadangan harian di lokasi terpisah bersama metadata modpack, konfigurasi dan versi server | RPO 1 jam, RTO 4 jam |
 | Berkas rilis | Versi objek, retensi artefak lama, hash, kunci publik dan metadata yang menunjuk rilis tepat | Pertahankan set aktif dan sebelumnya. Target pemulihan distribusi 1 jam |
 | Konfigurasi dan kunci | Infrastruktur dalam kontrol versi dan salinan kunci privat terenkripsi dengan akses terbatas. Latih pengembalian hak operator | Pulihkan konfigurasi sebelum membuka layanan yang bergantung padanya |
@@ -45,7 +45,7 @@ Gunakan mekanisme snapshot yang menjaga konsistensi world save. Bila penyimpanan
 ### Latihan pemulihan menyeluruh
 
 1. Pilih snapshot dan titik waktu yang saling cocok. Buat lingkungan terisolasi dengan email dan Discord keluar dimatikan. Gunakan salinan data yang terlindungi.
-2. Pulihkan konfigurasi identitas, kedua database, objek versi aktif, aplikasi, adapter, dunia dan konfigurasi permainan sesuai urutan dependensi. Pastikan ID subjek Keycloak tetap cocok dengan akun Kazoku.
+2. Pulihkan konfigurasi identitas, kedua database, objek versi aktif, aplikasi, adapter, dunia dan konfigurasi permainan sesuai urutan dependensi. Pastikan pasangan issuer dan ID subjek Logto tetap cocok dengan akun Kazoku.
 3. Cabut sesi lama. Periksa keputusan pemblokiran, pencabutan whitelist, perubahan admin dan Support yang terjadi setelah titik cadangan. Terapkan kembali perubahan penting sebelum membuka akses.
 4. Periksa pekerjaan tertunda sebelum mengaktifkan pekerja untuk mencegah publikasi dan notifikasi ulang. Jalankan T02, T03, T05, T07 dan T16 sesuai [matriks uji](10-PENGUJIAN.md).
 5. Rekam titik data terakhir yang selamat, waktu pemulihan nyata, ketidaksesuaian dan penanggung jawab perbaikan. Saat kejadian produksi, buka layanan bertahap dan beri tahu pemain bila ada perubahan progres.

@@ -1,0 +1,32 @@
+Tugasmu: buat PLAN implementasi. Jangan menulis kode aplikasi dulu.
+
+Repo:
+- Sumber spesifikasi: https://github.com/KazokuCommunity/Devlopment
+- Lokasi pembuatan: https://github.com/KazokuCommunity/app
+
+Langkah:
+1. Clone kedua repo berdampingan (pakai akses git/gh yang sudah ada). Kalau
+   gagal diakses, berhenti dan beri tahu saya. Jangan menebak isinya.
+2. Baca SELURUH isi repo Devlopment: dokumen, PRD, desain, contoh kode,
+   dan file instruksi seperti README atau CLAUDE.md.
+3. Periksa repo app: struktur, stack, dependensi, konvensi, dan apa yang
+   sudah jadi. Jangan menimpa pekerjaan yang ada.
+4. Kalau ada hal yang tidak jelas, saling bertentangan, atau belum diputuskan
+   (misalnya stack, database, autentikasi, deployment), tanyakan ke saya
+   sebelum menyelesaikan plan. Jangan isi dengan asumsi diam-diam.
+5. Tulis plan ke docs/PLAN.md di repo app, berisi:
+   - Ringkasan tujuan dan ruang lingkup (termasuk yang TIDAK dikerjakan)
+   - Daftar fitur, masing-masing merujuk ke file sumbernya di Devlopment
+   - Arsitektur dan stack beserta alasannya
+   - Struktur folder, model data, dan rancangan API (kalau relevan)
+   - Tahapan pengerjaan dari MVP sampai lengkap; tiap tugas cukup kecil,
+     punya kriteria selesai dan cara mengujinya
+   - Ketergantungan antar tugas, risiko, dan pertanyaan terbuka
+
+Batasan:
+- Repo Devlopment hanya dibaca, jangan diubah.
+- Di repo app hanya buat/ubah docs/PLAN.md.
+- Jangan commit atau push sebelum saya setujui.
+- Tulis plan dalam Bahasa Indonesia.
+
+Setelah selesai, tampilkan ringkasan plan dan tunggu persetujuan saya.

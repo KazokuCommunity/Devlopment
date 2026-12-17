@@ -41,8 +41,8 @@ Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI ja
 ## Titik awal dan batas keputusan
 
 - **Sudah ada** — halaman HTML/CSS dan aset lokal, popover Log in/Sign up berisi informasi, status menunggu installer, [mockup website](../docs/assets/kazoku-website-mockup.png) dan [mockup desktop](../docs/assets/zoku-launcher-mockup.png). Semua endpoint, perintah baru, diagram produksi dan tahapan di folder ini masih berupa rancangan.
-- **Sudah disepakati** — Java Edition, NeoForge mengikuti modpack, ZokuAccount wajib untuk launcher, panel khusus staf, mod inti terkunci, profil kustom Support bisa menambah mod apa pun. Saat server menolak profil kustom, arahkan pemain ke profil resmi. Modrinth App menjadi referensi desain dan alur ZokuLauncher. [Keputusan D-001 sampai D-012](../docs/DECISIONS.md)
-- **Pilihan teknis rencana ini** — satu repositori, satu backend Go modular, satu basis data bisnis, layanan identitas Keycloak, desktop Windows dan Linux x86-64 sebagai target awal. Gunakan hasil uji perangkat dan daftar mod untuk mengunci versi. [Dasar pemilihan](01-ARSITEKTUR.md)
+- **Sudah disepakati** — Java Edition, NeoForge mengikuti modpack, ZokuAccount wajib untuk launcher, panel khusus staf, mod inti terkunci, profil kustom Support bisa menambah mod apa pun. Saat server menolak profil kustom, arahkan pemain ke profil resmi. Modrinth App menjadi referensi desain dan alur ZokuLauncher. Logto menyediakan identitas ZokuAccount. [Keputusan D-001 sampai D-013](../docs/DECISIONS.md)
+- **Pilihan teknis rencana ini** — satu repositori, satu backend Go modular, satu basis data bisnis, layanan identitas Logto, desktop Windows dan Linux x86-64 sebagai target awal. Gunakan hasil uji perangkat dan daftar mod untuk mengunci versi. [Dasar pemilihan](01-ARSITEKTUR.md)
 - **Ditunda** — alur pembayaran, perpanjangan dan penyedia transaksi. Paket Lifetime USD 20 dan bulanan USD 2 tetap tercatat sebagai rancangan produk. [Brief awal](../docs/PRODUCT-BRIEF.md)
 
 ## Keputusan yang memengaruhi publikasi
@@ -51,7 +51,7 @@ Semua data bisnis melewati **API ZokuService**. Website, panel, launcher, CLI ja
 |---|---|---|
 | D-006 dan O-001, akses pemain tanpa lisensi | Permintaan awal ini berbenturan dengan ketentuan akses server Minecraft. Rancangan rilis publik menggunakan verifikasi resmi dan whitelist UUID. Profil lokal offline dipisahkan dari akses server. | Pemilik produk memutuskan revisi D-006 atau mendokumentasikan izin yang berlaku. Selama konflik masih terbuka, status D-006 tetap **belum terpenuhi**. [Pedoman server](https://www.minecraft.net/en-us/usage-guidelines) |
 | D-009 dan D-010, hak Support | Pengelolaan hak dan profil kustom bisa diuji dengan akun uji. Donasi dengan manfaat eksklusif serta keuntungan kompetitif mempunyai batasan. | Tunda monetisasi. Tinjau ketentuan sebelum mengaktifkan manfaat terkait transaksi. Akses server dan mod wajib tersedia terlepas dari Support. [Pedoman Minecraft](https://www.minecraft.net/en-us/usage-guidelines) |
-| O-002 dan O-003, akun | Usulan awal menggunakan email terverifikasi, pemulihan oleh Keycloak dan satu identitas Minecraft aktif per instalasi. | Tuntaskan kebijakan penautan, perubahan identitas dan pemulihan sebelum membuka pendaftaran. [Data dan akses](07-DATA-AKSES.md) |
+| O-002 dan O-003, akun | Usulan awal menggunakan email terverifikasi, pemulihan oleh Logto dan satu identitas Minecraft aktif per instalasi. | Tuntaskan kebijakan penautan, perubahan identitas dan pemulihan sebelum membuka pendaftaran. [Data dan akses](07-DATA-AKSES.md) |
 | O-005 sampai O-008, platform dan integrasi | Uji satu kombinasi permainan dan loader, kendali sistem terbatas, notifikasi Discord. | Kunci daftar mod, versi, cakupan OS yang lulus, domain, akses API Minecraft dan operator rilis. [Tahap F0](02-TAHAP-KERJA.md) |
 
 ## Status kerja

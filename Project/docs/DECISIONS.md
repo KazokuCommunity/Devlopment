@@ -18,6 +18,7 @@ Gunakan dokumen ini untuk membedakan keputusan produk yang sudah disampaikan dar
 | D-010 | Ada hak Support Lifetime USD 20 dan bulanan USD 2 per periode bulanan. Hak diperoleh melalui konfirmasi admin. | ZokuService menyimpan jenis hak dan masa aktif; detail pembayaran ditunda. |
 | D-011 | ZokuService CLI ditujukan untuk Windows dan Linux. Kandidat bahasa yang disebutkan adalah C++, Rust, Go, dan Java; bahasa belum dipilih. | Pilihan teknologi masih terbuka. |
 | D-012 | Gunakan [Modrinth App](https://modrinth.com/app) sebagai referensi ZokuLauncher. | [Usulan antarmuka dan alur bermain](../planning/04A-REFERENSI-MODRINTH.md) mengikuti batas API ZokuService, ZokuAccount dan profil pada D-002, D-005 dan D-009. |
+| D-013 | Gunakan Logto sebagai penyedia identitas ZokuAccount dalam rencana implementasi. | Perbarui integrasi OIDC, konfigurasi lokal, deployment dan pemulihan. Hak bisnis tetap dikelola ZokuService. |
 
 ## Rekomendasi kerja
 
@@ -47,3 +48,4 @@ Rekomendasi berikut bukan keputusan pengguna:
 
 - 2026-12-16 — Baseline awal dibuat dari draft proyek dan jawaban pemilik proyek.
 - 2026-12-16 — Modrinth App dipilih sebagai referensi launcher pada D-012.
+- 2026-12-17 — Logto dipilih sebagai penyedia identitas ZokuAccount pada D-013.

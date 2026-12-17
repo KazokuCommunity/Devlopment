@@ -19,8 +19,8 @@
 
 1. Siapkan Git, Go yang masih didukung, Rust stable melalui rustup, Bun untuk frontend, JDK sesuai matriks, Docker Compose dan dependensi native Tauri. Pada Windows gunakan MSVC Build Tools dan WebView2. Di Linux sediakan WebKitGTK serta paket build sesuai distro. [Daftar dependensi](https://v2.tauri.app/start/prerequisites/)
 2. Buat struktur bertahap sesuai [arsitektur](01-ARSITEKTUR.md). Simpan contoh nama variabel tanpa nilai rahasia di `ops/.env.example`. Pisahkan konfigurasi lokal, staging dan produksi.
-3. Di `ops/compose.dev.yaml` definisikan PostgreSQL dengan dua database dan pengguna terpisah, Keycloak realm pengembangan, Mailpit untuk email, dan penyimpanan S3 lokal untuk berkas uji. Gunakan akun dan dunia uji. Arahkan webhook Discord ke penerima simulasi.
-4. Jalankan migrasi Kazoku, siapkan realm dan klien OIDC, buat satu pemain biasa dan satu pengelola lokal, jalankan API dan pekerja. Sediakan data awal lewat perintah pengembangan yang menolak lingkungan produksi.
+3. Di `ops/compose.dev.yaml` definisikan PostgreSQL dengan dua database dan pengguna terpisah, Logto pengembangan, Mailpit untuk email, dan penyimpanan S3 lokal untuk berkas uji. Inisialisasi skema Logto sesuai versi image yang dikunci. Gunakan akun dan dunia uji. Arahkan webhook Discord ke penerima simulasi.
+4. Jalankan migrasi Kazoku, siapkan instans Logto, empat aplikasi OIDC dan API resource, buat satu pemain biasa dan satu pengelola lokal, jalankan API dan pekerja. Sediakan data awal lewat perintah pengembangan yang menolak lingkungan produksi.
 5. Sajikan website di port `5173`, panel di `5174`, API lokal di `8080`, dan identitas di `8180`. Gunakan proxy pengembangan untuk `/auth` dan `/api` agar cookie sesuai asal aplikasi. Untuk uji sesi penuh gunakan HTTPS lokal dengan nama host berbeda.
 6. Buka lingkungan staging sedini F3. Pisahkan domain login, bucket, sertifikat adapter, konfigurasi email dan world save. Gunakan versi dependensi sama dengan target produksi.
 
@@ -49,7 +49,7 @@
 
 | Tahap | Bergantung pada | Tugas dalam urutan pengerjaan | Demonstrasi sebelum lanjut |
 |---|---|---|---|
-| F1 • Rilis percobaan | F0.6 dan toolchain | Migrasi akun, rilis dan audit → health check → login CLI pengelola via Keycloak → daftar artefak uji → baca metadata publik → hubungkan bagian unduhan website | CLI menerbitkan artefak uji lokal. Halaman berganti dari kosong menjadi tersedia dan kembali kosong setelah ditarik. Staging membedakan artefak uji dari installer publik |
+| F1 • Rilis percobaan | F0.6 dan toolchain | Migrasi akun, rilis dan audit → health check → login CLI pengelola via Logto → daftar artefak uji → baca metadata publik → hubungkan bagian unduhan website | CLI menerbitkan artefak uji lokal. Halaman berganti dari kosong menjadi tersedia dan kembali kosong setelah ditarik. Staging membedakan artefak uji dari installer publik |
 | F2 • Identitas dan staf | F1 | Lengkapi login, daftar, reset, logout → sesi per host → izin dan MFA → member → riwayat audit → tampilan panel | Pemain dapat mendaftar. Aksesnya ke operasi staf ditolak. Admin memperbarui member dan melihat audit yang sama lewat CLI |
 | F3 • Pemain pertama | F0.2–F0.5, F2 | [Beranda dan unduhan](04A-REFERENSI-MODRINTH.md) → manifest bertanda tangan → instalasi dan perbaikan → akun Microsoft → whitelist terkonfirmasi → profil resmi → masuk → perbarui ke rilis kedua | Akun resmi dari instalasi bersih berhasil bermain, pembaruan terputus bisa dilanjutkan, pencabutan akses efektif. [Launcher](04-ZOKULAUNCHER.md) dan [server](08-SERVER-MODPACK.md) |
 | F4 • Operasi lengkap | F3 | Panel publikasi → sinkronisasi whitelist dan status → rollback → notifikasi Discord → uji hak Support, mod tambahan dan [pemulihan profil](04A-REFERENSI-MODRINTH.md#profil-kustom-dan-pemulihan) | Staf menyelesaikan alur melalui panel atau CLI. Gangguan Discord dapat dipulihkan. Penguji dengan mod bermasalah bisa kembali ke profil resmi tanpa kehilangan tambahannya |
